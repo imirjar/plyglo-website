@@ -15,8 +15,22 @@ npm run dev
 npm run generate
 ```
 
-Результат — статические файлы в `.output/public/`. Их можно отдавать любым веб-сервером с SPA-fallback (`try_files $uri $uri/ /index.html`).
+Результат — статические файлы в `.output/public/`.
 
-## Релизы
+## Docker-образ
 
-При теге вида `v1.2.3` workflow `.github/workflows/release.yaml` собирает `.output/public/` и прикрепляет к GitHub Release архив `plyglo-website-v1.2.3.tar.gz` и его sha256. Ручной запуск workflow отдаёт архив как artifact.
+```bash
+docker build -t plyglo-website .
+docker run --rm -p 3000:80 plyglo-website
+```
+
+Образ раздаёт `.output/public/` через nginx на порту `80`.
+
+## CI/CD
+
+При пуше в `main`, теге `vX.Y.Z` или ручном запуске workflow `.github/workflows/docker-image.yml` собирает образ и публикует его в GHCR:
+
+```text
+ghcr.io/imirjar/plyglo-website:latest
+ghcr.io/imirjar/plyglo-website:vX.Y.Z
+```
