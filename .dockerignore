@@ -1,8 +1,0 @@
-node_modules
-.nuxt
-.output
-dist
-.git
-.github
-.DS_Store
-npm-debug.log
