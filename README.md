@@ -1,6 +1,6 @@
 # plyglo-website
 
-Nuxt 4 SPA-сайт (`ssr: false`) с `server/api` обработчиками.
+Статический маркетинговый сайт на Nuxt 4 (`ssr: false`, SPA).
 
 ## Установка и запуск
 
@@ -12,17 +12,11 @@ npm run dev
 ## Сборка
 
 ```bash
-npm run build
+npm run generate
 ```
 
-Результат сборки — `.output/` (Nitro server + публичная статика).
-
-Запуск:
-
-```bash
-node .output/server/index.mjs
-```
+Результат — статические файлы в `.output/public/`. Их можно отдавать любым веб-сервером с SPA-fallback (`try_files $uri $uri/ /index.html`).
 
 ## Релизы
 
-При теге вида `v1.2.3` workflow `.github/workflows/release.yaml` собирает проект и прикрепляет к GitHub Release архив `plyglo-website-v1.2.3.tar.gz` (содержимое `.output/`) и его sha256. Ручной запуск workflow отдаёт архив как artifact.
+При теге вида `v1.2.3` workflow `.github/workflows/release.yaml` собирает `.output/public/` и прикрепляет к GitHub Release архив `plyglo-website-v1.2.3.tar.gz` и его sha256. Ручной запуск workflow отдаёт архив как artifact.

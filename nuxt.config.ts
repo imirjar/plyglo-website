@@ -18,7 +18,6 @@ export default defineNuxtConfig({
   // Обновление модулей для Nuxt 4 (если доступны обновленные версии)
   modules: [
     "@nuxt/icon",
-    "@nuxt/image"
   ],
   
   // Nuxt 4 изменения в app конфигурации
@@ -50,13 +49,4 @@ export default defineNuxtConfig({
     viteEnvironmentApi: true,
   },
 
-  // 👇 новое
-  runtimeConfig: {
-    public: {
-      // в dev это относительный '/api' — работает через vite-прокси на :3000
-      // в prod переопределяется через NUXT_PUBLIC_API_BASE
-      apiBase: '/api',
-    },
-  },
-  
 });
